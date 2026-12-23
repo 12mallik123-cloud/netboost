@@ -42,7 +42,7 @@ jobs:
           sudo apt-get install -y cmake ninja-build
           export PATH="$ANDROID_HOME/cmdline-tools/16.0/bin:$ANDROID_HOME/platform-tools:$PATH"
           test -x "$ANDROID_HOME/cmdline-tools/16.0/bin/sdkmanager"
-          yes | sdkmanager --licenses >/dev/null
+          printf 'y\n%.0s' {1..50} | sdkmanager --licenses
           sdkmanager --install "platform-tools" "platforms;android-37" "build-tools;36.0.0" "ndk;30.0.16248370" "cmake;3.22.1"
 
       - name: Apply NETBOOST product identity
