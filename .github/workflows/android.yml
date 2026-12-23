@@ -45,7 +45,7 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build
-          sdkmanager --install "platforms;android-37" "build-tools;36.0.0" "ndk;30.0.16248370" "cmake;3.22.1"
+          sdkmanager --install "platforms;android-37.1" "build-tools;36.0.0" "ndk;30.0.16248370" "cmake;3.22.1"
 
       - name: Apply NETBOOST product identity
         run: python3 scripts/rebrand_android.py vendor/mqvpn
