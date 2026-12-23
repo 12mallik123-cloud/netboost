@@ -58,7 +58,7 @@ The output is:
 vendor/mqvpn/android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Every push to `main` and every pull request runs the Android unit tests and builds a debug APK. GitHub Actions uploads the APK as an artifact named `netboost-android-debug`. The debug APK is signed with the runner's debug key for testing. A production release needs a private, persistent signing key; do not commit that key to this repository.
+The build also stages the upstream Apache-2.0 notice and the XQUIC, BoringSSL and lwIP license texts into the APK. Every push to `main` and every pull request runs the Android unit tests and builds a debug APK. GitHub Actions uploads the APK as an artifact named `netboost-android-debug`. The debug APK is signed with the runner's debug key for testing. A production release needs a private, persistent signing key; do not commit that key to this repository.
 
 ## Set up the relay
 
@@ -83,8 +83,8 @@ The Android client is based on upstream mqvpn code. The upstream project documen
 ## Upstream and license
 
 - Engine and Android implementation: [mqvpn/mqvpn](https://github.com/mqvpn/mqvpn), pinned to `3bc608d483f6ab41714c0c9f1b459f7b1ad4cf9b`.
-- Upstream license: Apache License 2.0. Its license and notices remain in the submodule.
-- NETBOOST-specific scripts, docs and brand assets in this repository are provided under MIT unless a file states otherwise.
+- Upstream license: Apache License 2.0. Its license and notices are embedded into the Android APK by the upstream staging script; third-party licenses for XQUIC, BoringSSL and lwIP are embedded alongside them.
+- `LICENSE-NETBOOST` applies only to NETBOOST-authored scripts, documentation and brand assets in this repository. The upstream submodule and its dependencies retain their own licenses and notices.
 - The upstream mqvpn name and logo are excluded from its Apache license. NETBOOST therefore uses a separate app name, application ID and icon.
 
 NETBOOST is an independent downstream build and is not endorsed by or affiliated with the mqvpn maintainers.
