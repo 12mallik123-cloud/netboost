@@ -70,7 +70,7 @@ curl -fsSL https://raw.githubusercontent.com/12mallik123-cloud/netboost/main/dep
 
 Then run `sudo mqvpn-server-info` on the VPS. It prints a connection link and QR code. Treat that link as a password: it contains the client authentication key and server certificate pin. In NETBOOST, paste the link or open the QR code link on the Android device. Make sure UDP/443 is allowed by both the VPS firewall and the hosting provider's network firewall.
 
-The installer downloads the matching official mqvpn and mqvpn-server Debian packages from the upstream project's latest GitHub release. It does not send server credentials to NETBOOST or this repository.
+The installer downloads the pinned upstream mqvpn and mqvpn-server Debian packages for `v0.25.0-beta1` and verifies their SHA-256 hashes before installation. This is the same pre-release engine version embedded in the Android client; keep the client and relay on the matching version. It does not send server credentials to NETBOOST or this repository.
 
 ## Design identity
 
@@ -82,7 +82,7 @@ The Android client is based on upstream mqvpn code. The upstream project documen
 
 ## Upstream and license
 
-- Engine and Android implementation: [mqvpn/mqvpn](https://github.com/mqvpn/mqvpn), pinned to `3bc608d483f6ab41714c0c9f1b459f7b1ad4cf9b`.
+- Engine and Android implementation: [mqvpn/mqvpn](https://github.com/mqvpn/mqvpn), pinned to `3bc608d483f6ab41714c0c9f1b459f7b1ad4cf9b` (`v0.25.0-beta1`, an upstream pre-release). The self-hosted relay installer pins the matching server packages.
 - Upstream license: Apache License 2.0. Its license and notices are embedded into the Android APK by the upstream staging script; third-party licenses for XQUIC, BoringSSL and lwIP are embedded alongside them.
 - `LICENSE-NETBOOST` applies only to NETBOOST-authored scripts, documentation and brand assets in this repository. The upstream submodule and its dependencies retain their own licenses and notices.
 - The upstream mqvpn name and logo are excluded from its Apache license. NETBOOST therefore uses a separate app name, application ID and icon.
