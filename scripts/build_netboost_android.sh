@@ -11,7 +11,7 @@ if [[ ! -f "$UPSTREAM/scripts/build_android.sh" ]]; then
   exit 2
 fi
 
-: "${ANDROID_HOME:?`ANDROID_HOME` must point to the Android SDK}"
+: "${ANDROID_HOME:?ANDROID_HOME must point to the Android SDK}"
 export ANDROID_NDK="${ANDROID_NDK:-$ANDROID_HOME/ndk/$NDK_VERSION}"
 if [[ ! -f "$ANDROID_NDK/build/cmake/android.toolchain.cmake" ]]; then
   echo "Android NDK $NDK_VERSION was not found at $ANDROID_NDK" >&2
