@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import os
 import shutil
 import sys
 from pathlib import Path
@@ -57,28 +56,6 @@ def main() -> int:
     replace_once(manifest, '@style/Theme.Mqvpn', '@style/Theme.NetBoost')
     replace_once(themes, 'name="Theme.Mqvpn"', 'name="Theme.NetBoost"')
 
-    palette = {
-        "0xFFF5F5F7": "0xFFF3F7F8",
-        "0xFF1D1D1F": "0xFF142B32",
-        "0xFF86868B": "0xFF61767D",
-        "0x14000000": "0x140B282D",
-        "0xFF0071E3": "0xFF087E83",
-        "0xFF34C759": "0xFF229D6A",
-        "0xFFFF9500": "0xFFC9892F",
-        "0x1A787880": "0x1A6C878A",
-        "0x38787880": "0x326C878A",
-        "0xFF1E1E20": "0xFF08171C",
-        "0xFF2B2B2E": "0xFF11262D",
-        "0xFFF5F5F7": "0xFFEAF4F3",
-        "0xFF98989D": "0xFF9BB0B3",
-        "0x1AFFFFFF": "0x1FFFFFFF",
-        "0xFF0A84FF": "0xFF2CD2C4",
-        "0xFF30D158": "0xFFB7ED78",
-        "0xFFFF453A": "0xFFFF7771",
-        "0xFFFF9F0A": "0xFFF1B65D",
-        "0x33787880": "0x33B8D4D0",
-        "0x5C787880": "0x5CB8D4D0",
-    }
     theme_text = theme_kt.read_text(encoding="utf-8")
     # The original light/dark theme share one text colour, so replace the
     # light palette first and then the dark block with context-aware edits.
