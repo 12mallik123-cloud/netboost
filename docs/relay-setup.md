@@ -4,6 +4,8 @@ NETBOOST needs a reachable relay. The server is not embedded in the APK and no s
 
 ## Supported deployment
 
+The current NETBOOST Android engine is pinned to upstream `v0.25.0-beta1`. The installer uses the matching relay release and verifies SHA-256 checksums. This is a pre-release pairing; do not silently upgrade only one side to a different protocol version.
+
 Use a Debian 12 or Ubuntu 22.04+ VPS with a public address, amd64 or arm64 architecture, root access and inbound UDP/443. The upstream server package configures the tunnel interface, forwarding and NAT.
 
 Run the installer:
@@ -12,7 +14,7 @@ Run the installer:
 curl -fsSL https://raw.githubusercontent.com/12mallik123-cloud/netboost/main/deploy/install-relay.sh | sudo bash
 ```
 
-The script reads the latest upstream mqvpn release, downloads the `mqvpn` and `mqvpn-server` packages for the VPS architecture, installs them and allows UDP/443 through UFW when UFW is present.
+The script downloads the pinned upstream `v0.25.0-beta1` `mqvpn` and `mqvpn-server` packages for the VPS architecture, verifies both SHA-256 checksums, installs them and allows UDP/443 through UFW when UFW is present.
 
 ## Generate a client profile
 
